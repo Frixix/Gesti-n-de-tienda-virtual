@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tienda Virtual</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🛍️ Gestión de Tienda Virtual</h1>
+        <p>Administra tus productos y clientes de forma elegante</p>
+    </header>
+
+    <nav>
+        <button onclick="mostrarSeccion('clientes')">👥 Clientes y Productos</button>
+        <button onclick="mostrarSeccion('pedidos')">📋 Pedidos</button>
+    </nav>
+
+    <main>
+        <section id="clientes" class="active">
+            <h2>Gestión de Clientes y Productos</h2>
+            
+            <div style="margin-bottom: 2rem; padding: 1.5rem; background: #f8fafb; border-radius: 8px;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">➕ Agregar Cliente</h3>
+                <form onsubmit="return false;">
+                    <input type="text" id="nombre-cliente" placeholder="Nombre completo" required>
+                    <input type="tel" id="telefono-cliente" placeholder="Teléfono (solo números)" pattern="\d+" required>
+                    <input type="email" id="email-cliente" placeholder="Correo electrónico" required>
+                    <button type="button" id="btn-guardar-cliente" class="submit">Guardar Cliente</button>
+                </form>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">📋 Clientes Registrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-clientes">
+                    </tbody>
+                </table>
+            </div>
+
+            <hr style="margin: 2rem 0; border: none; border-top: 2px solid #e0e6ed;">
+            
+            <div style="margin-bottom: 2rem; padding: 1.5rem; background: #f8fafb; border-radius: 8px;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">➕ Agregar Producto</h3>
+                <form onsubmit="return false;">
+                    <select id="categoria" required>
+                        <option value="">Selecciona una categoría</option>
+                        <option value="Electrónica">Electrónica</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Accesorios">Accesorios</option>
+                    </select>
+                    
+                    <select id="producto" required>
+                        <option value="">Selecciona un producto</option>
+                    </select>
+                    
+                    <input type="number" id="precio-auto" placeholder="Precio (autocompletado)" readonly>
+                    <input type="number" id="stock" placeholder="Cantidad" min="1" required>
+                    <button type="button" id="btn-guardar-producto" class="submit">Guardar Producto</button>
+                </form>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">📦 Productos en Inventario</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-productos">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="pedidos">
+            <h2>Registro de Pedidos</h2>
+            <p>Selecciona un cliente y crea su pedido de forma automática.</p>
+            
+            <div style="margin-bottom: 2rem; padding: 1.5rem; background: #f8fafb; border-radius: 8px;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">👤 Seleccionar Cliente</h3>
+                <select id="cliente-pedido" required style="width: 100%; padding: 0.85rem; border: 2px solid #d5dce3; border-radius: 6px; font-size: 1rem; margin-bottom: 1rem;">
+                    <option value="">Selecciona un cliente</option>
+                </select>
+            </div>
+            
+            <div id="info-cliente-pedido" style="margin-bottom: 2rem; padding: 1.5rem; background: #f0f4f8; border-radius: 8px; border-left: 4px solid #2c5282; display: none;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">📋 Información del Cliente</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong style="color: #667eea;">Nombre:</strong>
+                        <p id="pedido-cliente-nombre" style="margin: 0.5rem 0 0 0; color: #2c3e50;"></p>
+                    </div>
+                    <div>
+                        <strong style="color: #667eea;">Teléfono:</strong>
+                        <p id="pedido-cliente-telefono" style="margin: 0.5rem 0 0 0; color: #2c3e50;"></p>
+                    </div>
+                    <div>
+                        <strong style="color: #667eea;">Email:</strong>
+                        <p id="pedido-cliente-email" style="margin: 0.5rem 0 0 0; color: #2c3e50;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 2rem; padding: 1.5rem; background: #f8fafb; border-radius: 8px;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">➕ Agregar Productos al Pedido</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                    <select id="producto-pedido" required style="padding: 0.85rem; border: 2px solid #d5dce3; border-radius: 6px; font-size: 1rem;">
+                        <option value="">Selecciona un producto</option>
+                    </select>
+                    <input type="number" id="cantidad-pedido" placeholder="Cantidad" min="1" required style="padding: 0.85rem; border: 2px solid #d5dce3; border-radius: 6px; font-size: 1rem;">
+                    <button type="button" id="btn-agregar-producto-pedido" class="submit">Agregar</button>
+                </div>
+            </div>
+            
+            <div id="productos-pedido-temp" style="margin-bottom: 2rem; padding: 1rem; background: #f8fafb; border-radius: 6px; display: none;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">📦 Productos en el Pedido (ID: <span id="id-pedido-actual">---</span>):</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #2c5282; color: white;">
+                            <th style="padding: 0.75rem; text-align: left;">Producto</th>
+                            <th style="padding: 0.75rem; text-align: left;">Precio</th>
+                            <th style="padding: 0.75rem; text-align: left;">Cantidad</th>
+                            <th style="padding: 0.75rem; text-align: left;">Subtotal</th>
+                            <th style="padding: 0.75rem; text-align: center;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productos-temp-tbody">
+                    </tbody>
+                </table>
+                <div style="text-align: right; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #e0e6ed;">
+                    <h3 style="color: #1a3a52; margin: 0;">Total del pedido: $<span id="total-pedido">0</span></h3>
+                    <button type="button" id="btn-guardar-pedido" class="submit" style="margin-top: 1rem; width: 100%; max-width: 300px;">💾 Crear Pedido</button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <h3 style="color: #1a3a52; margin-bottom: 1rem;">📊 Pedidos Registrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Pedido</th>
+                            <th>Cliente</th>
+                            <th>Productos</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-pedidos">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Proyecto académico - Gestión de Tienda Virtual | Diseño elegante y moderno</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
